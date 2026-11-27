@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>טיול אמא ובת - סיאול 2027</title>
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --primary-dark: #6d28d9;
+            --secondary: #ec4899;
+            --accent: #f43f5e;
+            --bg-gray: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-gray);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            overflow-x: auto;
+            background: white;
+            padding: 10px;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            background: var(--bg-gray);
+            border: 1px solid var(--border-color);
+            padding: 10px 16px;
+            border-radius: 20px;
+            white-space: nowrap;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-main);
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .day-section {
+            display: none;
+        }
+
+        .day-section.active {
+            display: block;
+        }
+
+        .day-header {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-right: 5px solid var(--secondary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .event-card.night-act {
+            border-right: 4px solid #3b82f6;
+            background: #f0f7ff;
+        }
+
+        .event-card.kpop-act {
+            border-right: 4px solid var(--secondary);
+            background: #fff0f6;
+        }
+
+        .event-card.food-act {
+            border-right: 4px solid var(--success);
+            background: #f0fdf4;
+        }
+
+        .time-badge {
+            display: inline-block;
+            background: var(--primary-dark);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #334155;
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            margin-left: 5px;
+        }
+
+        .event-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .event-desc {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 12px;
+        }
+
+        .address-box {
+            background: #f1f5f9;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            margin-bottom: 10px;
+        }
+
+        .korean-text {
+            font-family: monospace;
+            color: #0f172a;
+            font-weight: bold;
+        }
+
+        .transit-info {
+            font-size: 0.85rem;
+            color: #2563eb;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+
+        .map-btn {
+            background: #10b981;
+            color: white;
+        }
+
+        .book-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .action-btn:hover {
+            opacity: 0.9;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--border-color);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🇰🇷 טיול אמא ובת לסיאול</h1>
+        <p>13.04.2027 – 20.04.2027 | קיי-פופ, טיפולי יופי, ארמונות ושופינג</p>
+    </header>
+
+    <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="showDay(1)">יום 1 (13.4)</button>
+        <button class="tab-btn" onclick="showDay(2)">יום 2 (14.4)</button>
+        <button class="tab-btn" onclick="showDay(3)">יום 3 (15.4) 🔥</button>
+        <button class="tab-btn" onclick="showDay(4)">יום 4 (16.4)</button>
+        <button class="tab-btn" onclick="showDay(5)">יום 5 (17.4)</button>
+        <button class="tab-btn" onclick="showDay(6)">יום 6 (18.4)</button>
+        <button class="tab-btn" onclick="showDay(7)">יום 7 (19.4)</button>
+        <button class="tab-btn" onclick="showDay(8)">יום 8 (20.4)</button>
+    </nav>
+
+    <div class="container">
+
+        <!-- יום 1 -->
+        <div id="day1" class="day-section active">
+            <div class="day-header">
+                <h2>יום שלישי | 13.4.2027 – נחיתה, Myeongdong ושייט לילי</h2>
+            </div>
+
+            <div class="event-card">
+                <span class="time-badge">16:00 - 18:30</span>
+                <span class="category-badge">הגעה</span>
+                <div class="event-title">נחיתה באינצ'ון והגעה למלון</div>
+                <div class="event-desc">נחיתה בשדה התעופה, איסוף כרטיסי T-Money ונסיעה ברכבת AREX/מונית למלון במרכז סיאול (אזור Myeongdong).</div>
+                <div class="address-box">
+                    <strong>כתובת המלון (דוגמה למיונגדונג):</strong><br>
+                    <span class="korean-text">서울특별시 중구 명동</span> (Myeongdong, Jung-gu, Seoul)
+                </div>
+            </div>
+
+            <div class="event-card">
+                <span class="time-badge">18:30 - 20:00</span>
+                <span class="category-badge">שופינג & אוכל</span>
+                <div class="event-title">מדרחוב מיונגדונג (Myeongdong Street Market)</div>
+                <div class="event-desc">טיול רגלי ברובע הקניות והטיפוח המפורסם, טעימת מאכלי רחוב שווים (Hotteok, שיפודי גבינה ועוף).</div>
+                <div class="btn-group">
+                    <a href="https://maps.google.com/?q=Myeongdong+Shopping+Street+Seoul" target="_blank" class="action-btn map-btn">📍 הצג במפה</a>
+                </div>
+            </div>
+
+            <div class="event-card night-act">
+                <span class="time-badge">20:30 - 22:00</span>
+                <span class="category-badge">פעילות לילה</span>
+                <div class="event-title">🚤 שייט לילי בנהר ההאן (E-Land Hangang River Cruise)</div>
+                <div class="event-desc">שייט רומנטי ורגוע על נהר ההאן עם מוזיקה חיה ותצפית מרהיבה על קו הרקיע המואר של סיאול.</div>
+                <div class="address-box">
+                    <strong>כתובת:</strong> 290 Yeouidong-ro, Yeongdeungpo-gu, Seoul<br>
+                    <span class="korean-text">서울특별시 영등포구 여의동로 290</span>
+                </div>
+                <div class="transit-info">🚆 רכבת תחתית: קו 5 (רוד), תחנת Yeouinaru, יציאה 3 (כ-10 דק' הליכה).</div>
+                <div class="btn-group">
+                    <a href="https://maps.google.com/?q=E-Land+Cruise+Yeouido+Seoul" target="_blank" class="action-btn map-btn">📍 הצג במפה</a>
+                    <a href="https://www.klook.com/en-US/activity/2320-e-land-hangang-river-cruise-seoul/" target="_blank" class="action-btn book-btn">🎟️ להזמנת כרטיסים ב-Klook</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- יום 2 -->
+        <div id="day2" class="day-section">
+            <div class="day-header">
+                <h2>יום רביעי | 14.4.2027 – ארמונות, הנבוק וקריוקי בהונגדה</h2>
+            </div>
+
+            <div class="event-card">
+                <span class="time-badge">10:00 - 13:00</span>
+                <span class="category-badge">ארמונות & קיי-דרמה</span>
+                <div class="event-title">ארמון גיונגבוקגונג + השכרת הנבוק (Hanbok)</div>
+                <div class="event-desc">השכרת תלבושת קוריאנית מסורתית בחנות סמוכה (כניסה חינם לארמון בלבוש זה!), צילומים בסגנון סדרות תקופתיות וצפייה בחילופי המשמרות.</div>
+                <div class="address-box">
+                    <strong>כתובת:</strong> 161 Sajik-ro, Jongno-gu, Seoul<br>
+                    <span class="korean-text">서울특별시 종로구 사직로 161</span>
+                </div>
+                <div class="transit-info">🚆 קו 3 (כתום), תחנת Gyeongbokgung, יציאה 5.</div>
+                <div class="btn-group">
+                    <a href="https://maps.google.com/?q=Gyeongbokgung+Palace+Seoul" target="_blank" class="action-btn map-btn">📍 הצג במפה</a>
+                    <a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=87740" target="_blank" class="action-btn book-btn">🌐 אתר רשמי</a>
+                </div>
+            </div>
+
+            <div class="event-card food-act">
+                <span class="time-badge">13:00 - 14:30</span>
+                <span class="category-badge">מסעדה מומלצת</span>
+                <div class="event-title">🍲 Tosokchon Samgyetang (מרק עוף מסורתי)</div>
+                <div class="event-desc">מסעדת המרק עוף וג'ינסנג המפורסמת ביותר בסיאול, ממוקמת בבית מסורתי ליד הארמון.</div>
+                <div class="address-box">
+                    <span class="korean-text">서울특별시 종로구 자하문로5길 5</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://maps.google.com/?q=Tosokchon+Samgyetang+Seoul" target="_blank" class="action-btn map-btn">📍 הצג במפה</a>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <span class="time-badge">14:30 - 18:00</span>
+                <span class="category-badge">תרבות & בתי קפה</span>
+                <div class="event-title">כפר בוקצ'ון (Bukchon Hanok) וסמטאות Ikseondong</div>
+                <div class="event-desc">שיטוט בין בתי האנוק עתיקים, גלריות ובתי קפה טרנדיים המעוצבים לצילומים באינסטגרם.</div>
+                <div class="btn-group">
+                    <a href="https://maps.google.com/?q=Bukchon+Hanok+Village+Seoul" target="_blank" class="action-btn map-btn">📍 הצג במפה</a>
+                </div>
+            </div>
+
+            <div class="event-card night-act">
+                <span class="time-badge">19:30 - 21:30</span>
+                <span class="category-badge">פעילות לילה</span>
+                <div class="event-title">🎤 קריוקי קוריאני מעוצב (Luxury Su Noraebang - Hongdae)</div>
+                <div class="event-desc">חדר קריוקי פרטי עם חלונות ענקיים לרחוב, תאורת ניאון ומערכת שמע מתקדמת. חוויה קוריאנית אסלית וקורעת מצחוק!</div>
+                <div class="address-box">
+                    <strong>כתובת:</strong> 367-6 Seogyo-dong, Mapo-gu, Seoul<br>
+                    <span class="korean-text">서울특별시 마포구 어울마당로 67</span>
+                </div>
+                <div class="transit-info">🚆 קו 2 (ירוק), תחנת Hongik Univ., יציאה 9.</div>
+                <div class="btn-group">
+                    <a href="https://maps.google.com/?q=Luxury+Su+Noraebang+Hongdae" target="_blank" class="action-btn map-btn">📍 הצג במפה</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- יום 3 -->
+        <div id="day3" class="day-section">
+            <div class="day-header">
+                <h2>יום חמישי | 15.4.2027 – מופע K-POP בלייב ושופינג בגנגנאם 🔥</h2>
+            </div>
+
+            <div class="event-card">
+                <span class="time-badge">10:00 - 12:00</span>
+                <span class="category-badge">קיי-דרמה & ספרייה</span>
+                <div class="event-title">ספריית Starfield Library (Coex Mall)</div>
+                <div class="event-desc">ביקור בספריית הענק האייקונית בגנגנאם, מוקד צילום מפורסם מסדרות קיי-דרמה (*Record of Youth*).</div>
+                <div class="address-box">
+                    <strong>כתובת:</strong> 513 Yeongdong-daero, Gangnam-gu, Seoul<br>
+                    <span class="korean-text">서울특별시 강남구 영동대로 513</span>
+                </div>
+                <div class="transit-info">🚆 קו 2, תחנת Samseong, יציאה 5 או 6.</div>
+                <div class="btn-group">
+                    <a href="https://maps.google.com/?q=Starfield+Library+COEX+Seoul" target="_blank" class="action-btn map-btn">📍 הצג במפה</a>
+                </div>
+            </div>
+
+            <div class="event-card kpop-act">
+                <span class="time-badge">16:00 - 19:30</span>
+                <span class="category-badge">🎉 מופע קיי-פופ חי</span>
+                <div class="event-title">🔥 מופע K-Pop חי - Mnet M COUNTDOWN</div>
+                <div class="event-desc">צפייה חי באולם האולפנים במופע המוזיקה המוביל של קוריאה! 8–12 להקות קיי-פופ מופיעות בלייב על הבמה מול הקהל.</div>
+                <div class="address-box">
+                    <strong>מיקום:</strong> CJ ENM Center, Sangam-dong<br>
+                    <span class="korean-text">서울특별시 마포구 상암산로 66 CJ ENM Center</span>
+                </div>
+                <div class="transit-info">🚆 קו 6 / AREX, תחנת Digital Media City, יציאה 9.</div>
+                <div class="btn-group">
+                    <a href="https://maps.google.com/?q=CJ+ENM+Center+Sangam" target="_blank" class="action-btn map-btn">📍 הצג במפה</a>
+                    <a href="https://www.trazy.com/spot/3030/m-countdown-ticket" target="_blank" class="action-btn book-btn">🎟️ הזמנת כרטיסים ב-Trazy</a>
+                    <a href="https://www.klook.com" target="_blank" class="action-btn book-btn">🎟️ בדיקת חבילות ב-Klook</a>
+                </div>
+            </div>
+
+            <div class="event-card food-act">
+                <span class="time-badge">20:00 - 21:30</span>
+                <span class="category-badge">מסעדה מומלצת</span>
+                <div class="event-title">🥩 Maple Tree House - Apgujeong (ברבקיו קוריאני יוקרתי)</div>
+                <div class="event-desc">מסעדת ברבקיו איכותית במיוחד בשרים משובחים, מעולה לארוחת ערב חגיגית לאם ובת.</div>
+                <div class="btn-group">
+                    <a href="https://maps.google.com/?q=Maple+Tree+House+Seoul" target="_blank" class="action-btn map-btn">📍 הצג במפה</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- יום 4 -->
+        <div id="day4" class="day-section">
+            <div class="day-header">
+                <h2>יום שישי | 16.4.2027 – יום יופי, טיפוח ושוק לילה (Beauty Day)</h2>
+            </div>
+
+            <div class="event-card">
+                <span class="time-badge">10:00 - 12:30</span>
+                <span class="category-badge">טיפולי יופי (חובה להזמין)</span>
+                <div class="event-title">💆‍♀️ טיפולי פנים ודרמטולוגיה קוריאנית</div>
+                <div class="event-desc">טיפול זוהר לעור (Glow Skin), ניקוי עמוק ופילינג במרפאות אסתטיקה מובילות וידידותיות לתיירים (PPEUM Clinic / Lienjang / ToxnFill).</div>
+                <div class="btn-group">
+                    <a href="https://creatrip.com/en" target="_blank" class="action-btn book-btn">🗓️ לקביעת תור ב-Creatrip</a>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <span class="time-badge">14:00 - 16:00</span>
+                <span class="category-badge">סטיילינג אישי</span>
+                <div class="event-title">🎨 אבחון צבעים אישי (Personal Color Analysis)</div>
+                <div class="event-desc">פגישה פרטית להתאמת פלטת הצבעים המדויקת לבגדים, איפור ושיער בסטודיו מקצועי (Color Society / Dustmoth).</div>
+                <div class="btn-group">
+                    <a href="https://www.klook.com" target="_blank" class="action-btn book-btn">🎟️ להזמנה מראש ב-Klook</a>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <span class="time-badge">16:30 - 19:30</span>
+                <span class="category-badge">שופינג קוסמטיקה</span>
+                <div class="event-title">🛍️ Olive Young Flagship Store (Myeongdong / Gangnam)</div>
+                <div class="event-desc">חווית קניות ענקית בסניף הדגל של רשת הקוסמטיקה המובילה לקניית מסכות, סרומים ומוצרי איפור.</div>
+            </div>
+
+            <div class="event-card night-act">
+                <span class="time-badge">20:30 - 23:00</span>
+                <span class="category-badge">פעילות לילה</span>
+                <div class="event-title">🏛️ Dongdaemun Design Plaza (DDP) ושופינג לילה</div>
+                <div class="event-desc">שיטוט במבנה העתידני המרהיב המואר בלילה, וקניות לילה בקניוני האופנה הסמוכים (Doota, Hello APM - פתוחים עד 03:00!).</div>
+                <div class="address-box">
+                    <strong>כתובת:</strong> 281 Eulji-ro, Jung-gu, Seoul<br>
+                    <span class="korean-text">서울특별시 중구 을지로 281</span>
+                </div>
+                <div class="transit-info">🚆 קו 2/4/5, תחנת Dongdaemun History & Culture Park, יציאה 1.</div>
+                <div class="btn-group">
+                    <a href="https://maps.google.com/?q=Dongdaemun+Design+Plaza+DDP" target="_blank" class="action-btn map-btn">📍 הצג במפה</a>
+                    <a href="https://ddp.or.kr" target="_blank" class="action-btn book-btn">🌐 אתר רשמי</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- יום 5 -->
+        <div id="day5" class="day-section">
+            <div class="day-header">
+                <h2>יום שבת | 17.4.2027 – תרבות K-Pop והופעות רחוב בהונגדה</h2>
+            </div>
+
+            <div class="event-card kpop-act">
+                <span class="time-badge">10:00 - 12:30</span>
+                <span class="category-badge">חווית קיי-פופ</span>
+                <div class="event-title">📸 HiKR Ground (האיקר גראונד)</div>
+                <div class="event-desc">מתחם אינטראקטיבי בחינם בן 5 קומות עם סטים מצולמים של קליפי קיי-פופ (קרון רכבת, חלל, תא תאורה) לצילום סרטונים וריקוד.</div>
+                <div class="address-box">
+                    <strong>כתובת:</strong> 40 Cheonggyecheon-ro, Jung-gu, Seoul<br>
+                    <span class="korean-text">서울특별시 중구 청계천로 40</span>
+                </div>
+                <div class="transit-info">🚆 קו 1, תחנת Jonggak, יציאה 5.</div>
+                <div class="btn-group">
+                    <a href="https://maps.google.com/?q=HiKR+Ground+Seoul" target="_blank" class="action-btn map-btn">📍 הצג במפה</a>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <span class="time-badge">14:00 - 18:00</span>
+                <span class="category-badge">שופינג ותרבות צעירה</span>
+                <div class="event-title">Hongdae Shopping Street</div>
+                <div class="event-desc">מדרחוב הקניות המלא באופנת רחוב, אקססוריז, חנויות אלבומי קיי-פופ (Withmuu) ובתי קפה קונספטואליים.</div>
+                <div class="btn-group">
+                    <a href="https://maps.google.com/?q=Hongdae+Shopping+Street" target="_blank" class="action-btn map-btn">📍 הצג במפה</a>
+                </div>
+            </div>
+
+            <div class="event-card night-act">
+                <span class="time-badge">18:30 - 21:00</span>
+                <span class="category-badge">פעילות לילה</span>
+                <div class="event-title">🎸 הופעות רחוב (Busking) ברחובות הונגדה במוצ"ש</div>
+                <div class="event-desc">הונגדה במוצאי שבת היא מרכז האנרגיה של סיאול! עשרות קבוצות רקדנים וזמרים צעירים מופיעים ברחובות ברמה של כוכבי קיי-פופ מקצועיים.</div>
+                <div class="btn-group">
+                    <a href="https://maps.google.com/?q=Hongdae+Busking+Street" target="_blank" class="action-btn map-btn">📍 הצג במפה</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- יום 6 -->
+        <div id="day6" class="day-section">
+            <div class="day-header">
+                <h2>יום ראשון | 18.4.2027 – קניון ענק, ארמון ותצפית מגדל סיאול</h2>
+            </div>
+
+            <div class="event-card">
+                <span class="time-badge">10:00 - 13:00</span>
+                <span class="category-badge">שופינג מודרני</span>
+                <div class="event-title">קניון The Hyundai Seoul</div>
+                <div class="event-desc">הקניון החדיש והמדובר ביותר בסיאול! ארכיטקטורה מדהימה, פארק פנימי ענקי, חנויות פופ-אפ של קיי-פופ ומתחם אוכל מפואר.</div>
+                <div class="address-box">
+                    <strong>כתובת:</strong> 108 Yeoui-daero, Yeongdeungpo-gu, Seoul<br>
+                    <span class="korean-text">서울특별시 영등포구 여의대로 108</span>
+                </div>
+                <div class="transit-info">🚆 קו 5/9, תחנת Yeouido, חיבור ישיר לקניון.</div>
+                <div class="btn-group">
+                    <a href="https://maps.google.com/?q=The+Hyundai+Seoul" target="_blank" class="action-btn map-btn">📍 הצג במפה</a>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <span class="time-badge">15:00 - 17:30</span>
+                <span class="category-badge">ארמונות (חובה להזמין)</span>
+                <div class="event-title">ארמון צ'אנגדוקגונג וגן הסוד (Secret Garden)</div>
+                <div class="event-desc">ארמון יפהפה הידוע בגן הנסתר שלו, מוקד צילום פופולרי לדרמות קוריאניות היסטוריות.</div>
+                <div class="btn-group">
+                    <a href="https://royal.khs.go.kr/ENG/main/index.do" target="_blank" class="action-btn book-btn">🎟️ להזמנת כרטיסים לגן הסוד</a>
+                </div>
+            </div>
+
+            <div class="event-card night-act">
+                <span class="time-badge">18:30 - 21:00</span>
+                <span class="category-badge">פעילות לילה & תצפית</span>
+                <div class="event-title">🗼 מגדל סיאול (N Seoul Tower) ושביל מנעולי האהבה</div>
+                <div class="event-desc">עלייה ברכבל לתצפית פנורמית מרהיבה על סיאול המוארת בלילה מהר נמסאן, וביקור בקיר מנעולי האהבה מדרמות רומנטיות.</div>
+                <div class="address-box">
+                    <strong>כתובת:</strong> 105 Namsangongwon-gil, Yongsan-gu, Seoul<br>
+                    <span class="korean-text">서울특별시 용산구 남산공원길 105</span>
+                </div>
+                <div class="transit-info">🚆 קו 4, תחנת Myeongdong, יציאה 3 -> הליכה קצרה לרכבל Namsan Cable Car.</div>
+                <div class="btn-group">
+                    <a href="https://maps.google.com/?q=N+Seoul+Tower" target="_blank" class="action-btn map-btn">📍 הצג במפה</a>
+                    <a href="https://www.klook.com/en-US/activity/506-n-seoul-tower-seoul/" target="_blank" class="action-btn book-btn">🎟️ כרטיסים למצפה ב-Klook</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- יום 7 -->
+        <div id="day7" class="day-section">
+            <div class="day-header">
+                <h2>יום שני | 19.4.2027 – סונגסו, אוכל רחוב וספא קוריאני מפנק</h2>
+            </div>
+
+            <div class="event-card">
+                <span class="time-badge">10:00 - 13:00</span>
+                <span class="category-badge">אופנה & טרנדים</span>
+                <div class="event-title">רובע Seongsu-dong ("ברוקלין של סיאול")</div>
+                <div class="event-desc">שיטוט ברובע הטרנדי ביותר בסיאול כיום – חנויות קונספט מרהיבות (Dior Seongsu), חנויות פופ-אפ ובתי קפה מעוצבים.</div>
+                <div class="btn-group">
+                    <a href="https://maps.google.com/?q=Seongsu-dong+Seoul" target="_blank" class="action-btn map-btn">📍 הצג במפה</a>
+                </div>
+            </div>
+
+            <div class="event-card food-act">
+                <span class="time-badge">17:00 - 19:00</span>
+                <span class="category-badge">שוק אוכל מפורסם</span>
+                <div class="event-title">🍱 שוק גוואנגג'אנג (Gwangjang Market)</div>
+                <div class="event-desc">שוק האוכל המסורתי המפורסם (סדרת הנטפליקס *Street Food*). טעימות מאוכל קוריאני אותנטי (Bindeatteok, Mayak Kimbap).</div>
+                <div class="address-box">
+                    <strong>כתובת:</strong> 88 Changgyeonggung-ro, Jongno-gu, Seoul<br>
+                    <span class="korean-text">서울특별시 종로구 창경궁로 88</span>
+                </div>
+                <div class="transit-info">🚆 קו 1, תחנת Jongno 5-ga, יציאה 8.</div>
+                <div class="btn-group">
+                    <a href="https://maps.google.com/?q=Gwangjang+Market+Seoul" target="_blank" class="action-btn map-btn">📍 הצג במפה</a>
+                </div>
+            </div>
+
+            <div class="event-card night-act">
+                <span class="time-badge">19:30 - 22:00</span>
+                <span class="category-badge">פעילות לילה & ספא</span>
+                <div class="event-title">♨️ ספא קוריאני מסורתי יוקרתי (Spa Lei / Aquafield)</div>
+                <div class="event-desc">חוויית הירגעות מוחלטת ב-Jjimjilbang קוריאני יוקרתי – בריכות חמות, סאונות מלח ואבן, וטיפולי פינוק לסיום הטיול!</div>
+                <div class="btn-group">
+                    <a href="https://maps.google.com/?q=Spa+Lei+Seoul" target="_blank" class="action-btn map-btn">📍 הצג במפה</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- יום 8 -->
+        <div id="day8" class="day-section">
+            <div class="day-header">
+                <h2>יום שלישי | 20.4.2027 – סידורים אחרונים וטיסה חזרה</h2>
+            </div>
+
+            <div class="event-card">
+                <span class="time-badge">09:30 - 12:00</span>
+                <span class="category-badge">מזכרות</span>
+                <div class="event-title">🛍️ השלמות קניות אחרונות באזור המלון</div>
+                <div class="event-desc">קניית חטיפים קוריאניים, מזכרות מתוקות ומסכות פנים אחרונות, צ'ק-אאוט מהמלון ואחסון מזוודות.</div>
+            </div>
+
+            <div class="event-card">
+                <span class="time-badge">13:30</span>
+                <span class="category-badge">טיסה</span>
+                <div class="event-title">✈️ יציאה לשדה התעופה אינצ'ון</div>
+                <div class="event-desc">נסיעה ברכבת AREX Express או במונית/אוטובוס לימוזינה לשדה התעופה לקראת טיסת אחה"צ חזרה לישראל.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>🎉 טיול מהנה ומלא חוויות בסיאול!</p>
+    </footer>
+
+    <script>
+        function showDay(dayNum) {
+            // הסתרת כל הימים
+            const sections = document.querySelectorAll('.day-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            // הסרת כפתור פעיל
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // הצגת היום שנבחר
+            document.getElementById('day' + dayNum).classList.add('active');
+            buttons[dayNum - 1].classList.add('active');
+
+            // גלילה לראש העמוד
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
