@@ -3,9 +3,9 @@
   "configurations": [
     {
       "name": "seoul-trip",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8000"],
-      "port": 8000
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["cf", "dev", "--port", "5173", "--strictPort"],
+      "port": 5173
     }
   ]
 }

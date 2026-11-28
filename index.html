@@ -1,12 +1,977 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=seoul-trip-2027.html">
-  <link rel="canonical" href="seoul-trip-2027.html">
-  <title>סיאול 2027</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>טיול אמא ובת - סיאול 2027</title>
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --primary-dark: #6d28d9;
+            --secondary: #ec4899;
+            --accent: #f43f5e;
+            --bg-gray: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-gray);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            overflow-x: auto;
+            background: white;
+            padding: 10px;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            background: var(--bg-gray);
+            border: 1px solid var(--border-color);
+            padding: 10px 16px;
+            border-radius: 20px;
+            white-space: nowrap;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-main);
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .day-section {
+            display: none;
+        }
+
+        .day-section.active {
+            display: block;
+        }
+
+        .day-header {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-right: 5px solid var(--secondary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .event-card.night-act {
+            border-right: 4px solid #3b82f6;
+            background: #f0f7ff;
+        }
+
+        .event-card.kpop-act {
+            border-right: 4px solid var(--secondary);
+            background: #fff0f6;
+        }
+
+        .event-card.food-act {
+            border-right: 4px solid var(--success);
+            background: #f0fdf4;
+        }
+
+        .time-badge {
+            display: inline-block;
+            background: var(--primary-dark);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #334155;
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            margin-left: 5px;
+        }
+
+        .event-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .event-desc {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 12px;
+        }
+
+        .address-box {
+            background: #f1f5f9;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            margin-bottom: 10px;
+        }
+
+        .korean-text {
+            font-family: monospace;
+            color: #0f172a;
+            font-weight: bold;
+        }
+
+        .transit-info {
+            font-size: 0.85rem;
+            color: #2563eb;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+
+        .map-btn {
+            background: #10b981;
+            color: white;
+        }
+
+        .book-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .action-btn:hover {
+            opacity: 0.9;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--border-color);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* ---------- editing ---------- */
+        header { position: relative; }
+
+        .edit-toggle {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(255,255,255,0.18);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.5);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .edit-toggle.on {
+            background: white;
+            color: var(--primary-dark);
+        }
+
+        .card-actions {
+            display: none;
+            gap: 8px;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        body.editing .card-actions { display: flex; }
+
+        .small-btn {
+            border: 1px solid var(--border-color);
+            background: white;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        .small-btn.danger { color: #be123c; border-color: #fecdd3; }
+        .small-btn:disabled { opacity: 0.5; cursor: default; }
+
+        .add-event-btn {
+            display: none;
+            width: 100%;
+            padding: 14px;
+            border: 2px dashed var(--primary);
+            background: #f5f3ff;
+            color: var(--primary-dark);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        body.editing .add-event-btn { display: block; }
+
+        .status-msg {
+            text-align: center;
+            padding: 30px 15px;
+            color: var(--text-muted);
+        }
+
+        .status-msg.error { color: #be123c; }
+
+        .empty-day {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 1px dashed var(--border-color);
+        }
+
+        dialog {
+            border: none;
+            border-radius: 14px;
+            padding: 0;
+            width: min(560px, calc(100vw - 32px));
+            max-height: calc(100vh - 32px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            margin: auto;
+        }
+
+        dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
+
+        .dlg-head {
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+            color: white;
+            padding: 14px 18px;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .dlg-body { padding: 16px 18px; }
+
+        .dlg-foot {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-start;
+            padding: 12px 18px 16px;
+            border-top: 1px solid var(--border-color);
+            position: sticky;
+            bottom: 0;
+            background: white;
+        }
+
+        .field { margin-bottom: 12px; }
+
+        .field label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #334155;
+        }
+
+        .field .hint { font-weight: 400; color: var(--text-muted); }
+
+        .field input, .field select, .field textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: white;
+            color: var(--text-main);
+        }
+
+        .field textarea { min-height: 80px; resize: vertical; }
+
+        .field input:focus, .field select:focus, .field textarea:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: -1px;
+            border-color: var(--primary);
+        }
+
+        .row { display: flex; gap: 10px; }
+        .row > .field { flex: 1; min-width: 0; }
+
+        .tag-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            padding: 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .tag-box input {
+            flex: 1;
+            min-width: 120px;
+            border: none !important;
+            outline: none !important;
+            padding: 4px !important;
+        }
+
+        .tag-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #ede9fe;
+            color: var(--primary-dark);
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .tag-chip button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: inherit;
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        .tag-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .tag-suggestions button {
+            border: 1px dashed #cbd5e1;
+            background: var(--bg-gray);
+            color: #334155;
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .tag-suggestions button:hover { border-color: var(--primary); color: var(--primary-dark); }
+
+        .link-row {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr auto auto;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .link-row input, .link-row select {
+            padding: 7px 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            min-width: 0;
+        }
+
+        .form-error {
+            background: #fff1f2;
+            color: #be123c;
+            border: 1px solid #fecdd3;
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .btn-primary:disabled { opacity: 0.6; cursor: default; }
+
+        @media (max-width: 520px) {
+            .row { flex-direction: column; gap: 0; }
+            .link-row { grid-template-columns: 1fr 1fr; }
+            header h1 { font-size: 1.6rem; margin-top: 18px; }
+        }
+    </style>
 </head>
 <body>
-  <p><a href="seoul-trip-2027.html">לטיול לסיאול 2027</a></p>
+
+    <header>
+        <button type="button" class="edit-toggle" id="editToggle">✏️ עריכה</button>
+        <h1>🇰🇷 טיול אמא ובת לסיאול</h1>
+        <p>13.04.2027 – 20.04.2027 | קיי-פופ, טיפולי יופי, ארמונות ושופינג</p>
+    </header>
+
+    <nav class="nav-tabs" id="tabs"></nav>
+
+    <div class="container" id="days">
+        <div class="status-msg">טוען את המסלול…</div>
+    </div>
+
+    <footer>
+        <p>🎉 טיול מהנה ומלא חוויות בסיאול!</p>
+    </footer>
+
+    <!-- add / edit event -->
+    <dialog id="eventDialog">
+        <form id="eventForm" method="dialog" novalidate>
+            <div class="dlg-head" id="dlgTitle">אירוע חדש</div>
+            <div class="dlg-body">
+                <div class="form-error" id="formError" hidden></div>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="f-day">יום</label>
+                        <select id="f-day" name="day"></select>
+                    </div>
+                    <div class="field">
+                        <label for="f-start">שעת התחלה</label>
+                        <input type="time" id="f-start" name="start_time">
+                    </div>
+                    <div class="field">
+                        <label for="f-end">שעת סיום</label>
+                        <input type="time" id="f-end" name="end_time">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="f-title">כותרת *</label>
+                    <input type="text" id="f-title" name="title" required maxlength="200" placeholder="לדוגמה: 🍜 ארוחת ערב בשוק">
+                </div>
+
+                <div class="field">
+                    <label for="f-tag-input">תגיות <span class="hint">(Enter להוספה, או בחירה מהקיימות)</span></label>
+                    <div class="tag-box" id="tagBox">
+                        <input type="text" id="f-tag-input" maxlength="40" placeholder="תגית חדשה…">
+                    </div>
+                    <div class="tag-suggestions" id="tagSuggestions"></div>
+                </div>
+
+                <div class="field">
+                    <label for="f-kind">סגנון כרטיס</label>
+                    <select id="f-kind" name="kind">
+                        <option value="">רגיל</option>
+                        <option value="night">🌙 פעילות לילה (כחול)</option>
+                        <option value="kpop">🎤 קיי-פופ (ורוד)</option>
+                        <option value="food">🍲 אוכל (ירוק)</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="f-desc">תיאור</label>
+                    <textarea id="f-desc" name="description" maxlength="2000"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="f-addr-label">כותרת לכתובת <span class="hint">(ברירת מחדל: כתובת)</span></label>
+                    <input type="text" id="f-addr-label" name="address_label" maxlength="100" placeholder="כתובת">
+                </div>
+                <div class="row">
+                    <div class="field">
+                        <label for="f-addr">כתובת באנגלית</label>
+                        <input type="text" id="f-addr" name="address" maxlength="300" dir="ltr">
+                    </div>
+                    <div class="field">
+                        <label for="f-addr-ko">כתובת בקוריאנית</label>
+                        <input type="text" id="f-addr-ko" name="address_ko" maxlength="300" dir="ltr">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="f-transit">תחבורה ציבורית</label>
+                    <input type="text" id="f-transit" name="transit" maxlength="500" placeholder="קו 2, תחנת Hongik Univ., יציאה 9">
+                </div>
+
+                <div class="field">
+                    <label>קישורים</label>
+                    <div id="linkRows"></div>
+                    <button type="button" class="small-btn" id="addLink">➕ קישור</button>
+                    <button type="button" class="small-btn" id="addMapLink">📍 קישור למפה לפי הכותרת</button>
+                </div>
+            </div>
+            <div class="dlg-foot">
+                <button type="submit" class="btn-primary" id="saveBtn">שמירה</button>
+                <button type="button" class="small-btn" id="cancelBtn">ביטול</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- edit password -->
+    <dialog id="pwDialog">
+        <form id="pwForm" method="dialog">
+            <div class="dlg-head">כניסה למצב עריכה</div>
+            <div class="dlg-body">
+                <div class="form-error" id="pwError" hidden></div>
+                <div class="field">
+                    <label for="pwInput">סיסמת עריכה</label>
+                    <input type="password" id="pwInput" autocomplete="current-password" required>
+                </div>
+            </div>
+            <div class="dlg-foot">
+                <button type="submit" class="btn-primary" id="pwBtn">כניסה</button>
+                <button type="button" class="small-btn" id="pwCancel">ביטול</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script>
+        const DAYS = [
+            { tab: 'יום 1 (13.4)', title: 'יום שלישי | 13.4.2027 – נחיתה, Myeongdong ושייט לילי' },
+            { tab: 'יום 2 (14.4)', title: 'יום רביעי | 14.4.2027 – ארמונות, הנבוק וקריוקי בהונגדה' },
+            { tab: 'יום 3 (15.4) 🔥', title: 'יום חמישי | 15.4.2027 – מופע K-POP בלייב ושופינג בגנגנאם 🔥' },
+            { tab: 'יום 4 (16.4)', title: 'יום שישי | 16.4.2027 – יום יופי, טיפוח ושוק לילה (Beauty Day)' },
+            { tab: 'יום 5 (17.4)', title: 'יום שבת | 17.4.2027 – תרבות K-Pop והופעות רחוב בהונגדה' },
+            { tab: 'יום 6 (18.4)', title: 'יום ראשון | 18.4.2027 – קניון ענק, ארמון ותצפית מגדל סיאול' },
+            { tab: 'יום 7 (19.4)', title: 'יום שני | 19.4.2027 – סונגסו, אוכל רחוב וספא קוריאני מפנק' },
+            { tab: 'יום 8 (20.4)', title: 'יום שלישי | 20.4.2027 – סידורים אחרונים וטיסה חזרה' },
+        ];
+        const KIND_CLASS = { night: 'night-act', kpop: 'kpop-act', food: 'food-act' };
+        const PW_KEY = 'seoul-edit-password';
+
+        let events = [];
+        let currentDay = 1;
+        let editing = false;
+        let editingId = null;   // null = adding a new event
+        let formTags = [];
+
+        const $ = (id) => document.getElementById(id);
+        const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        function storedPassword() {
+            try { return localStorage.getItem(PW_KEY) || ''; } catch { return ''; }
+        }
+        function storePassword(pw) {
+            try { pw ? localStorage.setItem(PW_KEY, pw) : localStorage.removeItem(PW_KEY); } catch {}
+        }
+        let password = storedPassword();
+
+        async function api(path, options = {}) {
+            const headers = { ...(options.body ? { 'Content-Type': 'application/json' } : {}) };
+            if (password) headers.Authorization = 'Bearer ' + password;
+            const res = await fetch(path, { ...options, headers });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                const err = new Error(data.error || ('שגיאה ' + res.status));
+                err.status = res.status;
+                throw err;
+            }
+            return data;
+        }
+
+        // ---------- rendering ----------
+
+        function renderTabs() {
+            $('tabs').innerHTML = DAYS.map((d, i) =>
+                `<button type="button" class="tab-btn${i + 1 === currentDay ? ' active' : ''}" data-day="${i + 1}">${esc(d.tab)}</button>`
+            ).join('');
+        }
+
+        function renderEvent(e) {
+            const time = e.start_time ? `<span class="time-badge">${esc(e.start_time)}${e.end_time ? ' - ' + esc(e.end_time) : ''}</span> ` : '';
+            const tags = e.tags.map((t) => `<span class="category-badge">${esc(t)}</span>`).join('');
+            let address = '';
+            if (e.address || e.address_ko) {
+                const label = e.address_label || (e.address ? 'כתובת' : '');
+                address = `<div class="address-box">${label ? `<strong>${esc(label)}:</strong> ` : ''}${esc(e.address)}${e.address && e.address_ko ? '<br>' : ''}${e.address_ko ? `<span class="korean-text">${esc(e.address_ko)}</span>` : ''}</div>`;
+            }
+            const transit = e.transit ? `<div class="transit-info">🚆 ${esc(e.transit)}</div>` : '';
+            const links = e.links.length ? `<div class="btn-group">${e.links.map((l) =>
+                `<a href="${esc(l.url)}" target="_blank" rel="noopener" class="action-btn ${l.type === 'map' ? 'map-btn' : 'book-btn'}">${esc(l.label)}</a>`
+            ).join('')}</div>` : '';
+            return `
+                <div class="event-card ${KIND_CLASS[e.kind] || ''}">
+                    ${time}${tags}
+                    <div class="event-title">${esc(e.title)}</div>
+                    ${e.description ? `<div class="event-desc">${esc(e.description)}</div>` : ''}
+                    ${address}${transit}${links}
+                    <div class="card-actions">
+                        <button type="button" class="small-btn" data-edit="${e.id}">✏️ עריכה</button>
+                        <button type="button" class="small-btn danger" data-delete="${e.id}">🗑️ מחיקה</button>
+                    </div>
+                </div>`;
+        }
+
+        function renderDays() {
+            $('days').innerHTML = DAYS.map((d, i) => {
+                const day = i + 1;
+                const list = events.filter((e) => e.day === day);
+                return `
+                    <div id="day${day}" class="day-section${day === currentDay ? ' active' : ''}">
+                        <div class="day-header"><h2>${esc(d.title)}</h2></div>
+                        ${list.length ? list.map(renderEvent).join('') : '<div class="empty-day">אין עדיין אירועים ביום הזה</div>'}
+                        <button type="button" class="add-event-btn" data-add="${day}">➕ הוספת אירוע ליום ${day}</button>
+                    </div>`;
+            }).join('');
+        }
+
+        function showDay(day, scroll = true) {
+            currentDay = day;
+            document.querySelectorAll('.day-section').forEach((s) => s.classList.toggle('active', s.id === 'day' + day));
+            document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.day) === day));
+            if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function load() {
+            try {
+                events = await api('/api/events');
+                renderDays();
+            } catch (err) {
+                $('days').innerHTML = `<div class="status-msg error">לא הצלחנו לטעון את המסלול (${esc(err.message)}). נסו לרענן.</div>`;
+            }
+        }
+
+        // ---------- edit mode ----------
+
+        function setEditing(on) {
+            editing = on;
+            document.body.classList.toggle('editing', on);
+            $('editToggle').classList.toggle('on', on);
+            $('editToggle').textContent = on ? '✅ סיום עריכה' : '✏️ עריכה';
+        }
+
+        function askPassword() {
+            $('pwError').hidden = true;
+            $('pwInput').value = '';
+            $('pwDialog').showModal();
+            $('pwInput').focus();
+        }
+
+        $('editToggle').addEventListener('click', () => {
+            if (editing) return setEditing(false);
+            if (password) return setEditing(true);
+            askPassword();
+        });
+
+        $('pwCancel').addEventListener('click', () => $('pwDialog').close());
+
+        $('pwForm').addEventListener('submit', async (ev) => {
+            ev.preventDefault();
+            const pw = $('pwInput').value;
+            $('pwBtn').disabled = true;
+            try {
+                const res = await fetch('/api/auth', { method: 'POST', headers: { Authorization: 'Bearer ' + pw } });
+                if (!res.ok) throw new Error('סיסמה שגויה');
+                password = pw;
+                storePassword(pw);
+                $('pwDialog').close();
+                setEditing(true);
+            } catch (err) {
+                $('pwError').textContent = err.message;
+                $('pwError').hidden = false;
+            } finally {
+                $('pwBtn').disabled = false;
+            }
+        });
+
+        // A write was refused: forget the saved password and ask again.
+        function handleAuthError(err) {
+            if (err.status !== 401) return false;
+            password = '';
+            storePassword('');
+            setEditing(false);
+            $('eventDialog').close();
+            askPassword();
+            $('pwError').textContent = 'הסיסמה השמורה כבר לא תקפה. הזינו אותה שוב.';
+            $('pwError').hidden = false;
+            return true;
+        }
+
+        // ---------- tags ----------
+
+        function allTags() {
+            const counts = new Map();
+            for (const e of events) for (const t of e.tags) counts.set(t, (counts.get(t) || 0) + 1);
+            return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t);
+        }
+
+        // Most common card style for a tag, so picking "פעילות לילה" also picks the night style.
+        function kindForTag(tag) {
+            const counts = {};
+            for (const e of events) if (e.tags.includes(tag)) counts[e.kind] = (counts[e.kind] || 0) + 1;
+            const best = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+            return best ? best[0] : '';
+        }
+
+        function renderTagBox() {
+            const input = $('f-tag-input');
+            $('tagBox').querySelectorAll('.tag-chip').forEach((c) => c.remove());
+            for (const t of formTags) {
+                const chip = document.createElement('span');
+                chip.className = 'tag-chip';
+                chip.innerHTML = `${esc(t)} <button type="button" aria-label="הסרת תגית ${esc(t)}">×</button>`;
+                chip.querySelector('button').addEventListener('click', () => {
+                    formTags = formTags.filter((x) => x !== t);
+                    renderTagBox();
+                });
+                $('tagBox').insertBefore(chip, input);
+            }
+            const remaining = allTags().filter((t) => !formTags.includes(t));
+            $('tagSuggestions').innerHTML = remaining.map((t) => `<button type="button" data-tag="${esc(t)}">+ ${esc(t)}</button>`).join('');
+        }
+
+        function addTag(raw) {
+            const t = raw.trim().replace(/,$/, '').trim();
+            if (!t || formTags.includes(t) || formTags.length >= 10) return;
+            formTags.push(t);
+            if (!$('f-kind').value) $('f-kind').value = kindForTag(t);
+            renderTagBox();
+        }
+
+        $('f-tag-input').addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ',') {
+                ev.preventDefault();
+                addTag(ev.target.value);
+                ev.target.value = '';
+            } else if (ev.key === 'Backspace' && !ev.target.value && formTags.length) {
+                formTags.pop();
+                renderTagBox();
+            }
+        });
+        $('f-tag-input').addEventListener('blur', (ev) => {
+            addTag(ev.target.value);
+            ev.target.value = '';
+        });
+        $('tagSuggestions').addEventListener('click', (ev) => {
+            const b = ev.target.closest('[data-tag]');
+            if (b) addTag(b.dataset.tag);
+        });
+
+        // ---------- links ----------
+
+        function addLinkRow(link = { label: '', url: '', type: 'book' }) {
+            const row = document.createElement('div');
+            row.className = 'link-row';
+            row.innerHTML = `
+                <input type="text" class="l-label" placeholder="טקסט הכפתור" maxlength="80" value="${esc(link.label)}">
+                <input type="url" class="l-url" placeholder="https://…" dir="ltr" value="${esc(link.url)}">
+                <select class="l-type">
+                    <option value="book"${link.type !== 'map' ? ' selected' : ''}>סגול</option>
+                    <option value="map"${link.type === 'map' ? ' selected' : ''}>ירוק (מפה)</option>
+                </select>
+                <button type="button" class="small-btn danger" aria-label="הסרת קישור">×</button>`;
+            row.querySelector('button').addEventListener('click', () => row.remove());
+            $('linkRows').appendChild(row);
+        }
+
+        $('addLink').addEventListener('click', () => addLinkRow());
+        $('addMapLink').addEventListener('click', () => {
+            const q = ($('f-addr').value || $('f-title').value).replace(/[^\p{L}\p{N}\s,.-]/gu, '').trim();
+            if (!q) return showFormError('כתבו כותרת או כתובת כדי ליצור קישור למפה');
+            addLinkRow({ label: '📍 הצג במפה', url: 'https://maps.google.com/?q=' + encodeURIComponent(q), type: 'map' });
+        });
+
+        // ---------- add / edit form ----------
+
+        $('f-day').innerHTML = DAYS.map((d, i) => `<option value="${i + 1}">${esc(d.tab)}</option>`).join('');
+
+        function showFormError(msg) {
+            $('formError').textContent = msg;
+            $('formError').hidden = !msg;
+        }
+
+        function openForm(e, day) {
+            editingId = e ? e.id : null;
+            $('dlgTitle').textContent = e ? 'עריכת אירוע' : 'אירוע חדש';
+            showFormError('');
+            $('f-day').value = e ? e.day : day;
+            $('f-start').value = e?.start_time || '';
+            $('f-end').value = e?.end_time || '';
+            $('f-title').value = e?.title || '';
+            $('f-kind').value = e?.kind || '';
+            $('f-desc').value = e?.description || '';
+            $('f-addr-label').value = e?.address_label || '';
+            $('f-addr').value = e?.address || '';
+            $('f-addr-ko').value = e?.address_ko || '';
+            $('f-transit').value = e?.transit || '';
+            formTags = e ? [...e.tags] : [];
+            $('f-tag-input').value = '';
+            renderTagBox();
+            $('linkRows').innerHTML = '';
+            (e?.links || []).forEach(addLinkRow);
+            $('eventDialog').showModal();
+            $('f-title').focus();
+        }
+
+        function readForm() {
+            addTag($('f-tag-input').value);
+            $('f-tag-input').value = '';
+            const links = [...$('linkRows').querySelectorAll('.link-row')]
+                .map((r) => ({ label: r.querySelector('.l-label').value.trim(), url: r.querySelector('.l-url').value.trim(), type: r.querySelector('.l-type').value }))
+                .filter((l) => l.label || l.url);
+            for (const l of links) {
+                if (!l.label) throw new Error('לכל קישור צריך טקסט לכפתור');
+                if (!/^https?:\/\//i.test(l.url)) throw new Error('כתובת קישור צריכה להתחיל ב-https://');
+            }
+            const data = {
+                day: Number($('f-day').value),
+                start_time: $('f-start').value,
+                end_time: $('f-end').value,
+                title: $('f-title').value.trim(),
+                kind: $('f-kind').value,
+                tags: formTags,
+                description: $('f-desc').value.trim(),
+                address_label: $('f-addr-label').value.trim(),
+                address: $('f-addr').value.trim(),
+                address_ko: $('f-addr-ko').value.trim(),
+                transit: $('f-transit').value.trim(),
+                links,
+            };
+            if (!data.title) throw new Error('חובה למלא כותרת');
+            if (data.start_time && data.end_time && data.end_time < data.start_time && data.end_time > '05:00') {
+                throw new Error('שעת הסיום מוקדמת משעת ההתחלה');
+            }
+            return data;
+        }
+
+        $('cancelBtn').addEventListener('click', () => $('eventDialog').close());
+
+        $('eventForm').addEventListener('submit', async (ev) => {
+            ev.preventDefault();
+            let data;
+            try { data = readForm(); } catch (err) { return showFormError(err.message); }
+            $('saveBtn').disabled = true;
+            try {
+                if (editingId == null) {
+                    await api('/api/events', { method: 'POST', body: JSON.stringify(data) });
+                } else {
+                    await api('/api/events/' + editingId, { method: 'PUT', body: JSON.stringify(data) });
+                }
+                $('eventDialog').close();
+                await load();
+                showDay(data.day, false);
+            } catch (err) {
+                if (!handleAuthError(err)) showFormError('השמירה נכשלה: ' + err.message);
+            } finally {
+                $('saveBtn').disabled = false;
+            }
+        });
+
+        async function deleteEvent(id, btn) {
+            const e = events.find((x) => x.id === id);
+            if (!e || !confirm(`למחוק את "${e.title}"?\nאי אפשר לבטל את המחיקה.`)) return;
+            btn.disabled = true;
+            try {
+                await api('/api/events/' + id, { method: 'DELETE' });
+                await load();
+            } catch (err) {
+                btn.disabled = false;
+                if (!handleAuthError(err)) alert('המחיקה נכשלה: ' + err.message);
+            }
+        }
+
+        // ---------- wiring ----------
+
+        $('tabs').addEventListener('click', (ev) => {
+            const b = ev.target.closest('[data-day]');
+            if (b) showDay(Number(b.dataset.day));
+        });
+
+        $('days').addEventListener('click', (ev) => {
+            const edit = ev.target.closest('[data-edit]');
+            const del = ev.target.closest('[data-delete]');
+            const add = ev.target.closest('[data-add]');
+            if (edit) openForm(events.find((e) => e.id === Number(edit.dataset.edit)));
+            else if (del) deleteEvent(Number(del.dataset.delete), del);
+            else if (add) openForm(null, Number(add.dataset.add));
+        });
+
+        renderTabs();
+        load();
+    </script>
 </body>
 </html>

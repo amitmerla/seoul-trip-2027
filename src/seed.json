@@ -1,0 +1,558 @@
+[
+  {
+    "day": 1,
+    "start_time": "16:00",
+    "end_time": "18:30",
+    "kind": "",
+    "tags": [
+      "הגעה"
+    ],
+    "title": "נחיתה באינצ'ון והגעה למלון",
+    "description": "נחיתה בשדה התעופה, איסוף כרטיסי T-Money ונסיעה ברכבת AREX/מונית למלון במרכז סיאול (אזור Myeongdong).",
+    "address_label": "כתובת המלון (דוגמה למיונגדונג)",
+    "address": "Myeongdong, Jung-gu, Seoul",
+    "address_ko": "서울특별시 중구 명동",
+    "transit": "",
+    "links": []
+  },
+  {
+    "day": 1,
+    "start_time": "18:30",
+    "end_time": "20:00",
+    "kind": "",
+    "tags": [
+      "שופינג & אוכל"
+    ],
+    "title": "מדרחוב מיונגדונג (Myeongdong Street Market)",
+    "description": "טיול רגלי ברובע הקניות והטיפוח המפורסם, טעימת מאכלי רחוב שווים (Hotteok, שיפודי גבינה ועוף).",
+    "address_label": "",
+    "address": "",
+    "address_ko": "",
+    "transit": "",
+    "links": [
+      {
+        "url": "https://maps.google.com/?q=Myeongdong+Shopping+Street+Seoul",
+        "type": "map",
+        "label": "📍 הצג במפה"
+      }
+    ]
+  },
+  {
+    "day": 1,
+    "start_time": "20:30",
+    "end_time": "22:00",
+    "kind": "night",
+    "tags": [
+      "פעילות לילה"
+    ],
+    "title": "🚤 שייט לילי בנהר ההאן (E-Land Hangang River Cruise)",
+    "description": "שייט רומנטי ורגוע על נהר ההאן עם מוזיקה חיה ותצפית מרהיבה על קו הרקיע המואר של סיאול.",
+    "address_label": "כתובת",
+    "address": "290 Yeouidong-ro, Yeongdeungpo-gu, Seoul",
+    "address_ko": "서울특별시 영등포구 여의동로 290",
+    "transit": "רכבת תחתית: קו 5 (רוד), תחנת Yeouinaru, יציאה 3 (כ-10 דק' הליכה).",
+    "links": [
+      {
+        "url": "https://maps.google.com/?q=E-Land+Cruise+Yeouido+Seoul",
+        "type": "map",
+        "label": "📍 הצג במפה"
+      },
+      {
+        "url": "https://www.klook.com/en-US/activity/2320-e-land-hangang-river-cruise-seoul/",
+        "type": "book",
+        "label": "🎟️ להזמנת כרטיסים ב-Klook"
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "start_time": "10:00",
+    "end_time": "13:00",
+    "kind": "",
+    "tags": [
+      "ארמונות & קיי-דרמה"
+    ],
+    "title": "ארמון גיונגבוקגונג + השכרת הנבוק (Hanbok)",
+    "description": "השכרת תלבושת קוריאנית מסורתית בחנות סמוכה (כניסה חינם לארמון בלבוש זה!), צילומים בסגנון סדרות תקופתיות וצפייה בחילופי המשמרות.",
+    "address_label": "כתובת",
+    "address": "161 Sajik-ro, Jongno-gu, Seoul",
+    "address_ko": "서울특별시 종로구 사직로 161",
+    "transit": "קו 3 (כתום), תחנת Gyeongbokgung, יציאה 5.",
+    "links": [
+      {
+        "url": "https://maps.google.com/?q=Gyeongbokgung+Palace+Seoul",
+        "type": "map",
+        "label": "📍 הצג במפה"
+      },
+      {
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=87740",
+        "type": "book",
+        "label": "🌐 אתר רשמי"
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "start_time": "13:00",
+    "end_time": "14:30",
+    "kind": "food",
+    "tags": [
+      "מסעדה מומלצת"
+    ],
+    "title": "🍲 Tosokchon Samgyetang (מרק עוף מסורתי)",
+    "description": "מסעדת המרק עוף וג'ינסנג המפורסמת ביותר בסיאול, ממוקמת בבית מסורתי ליד הארמון.",
+    "address_label": "",
+    "address": "",
+    "address_ko": "서울특별시 종로구 자하문로5길 5",
+    "transit": "",
+    "links": [
+      {
+        "url": "https://maps.google.com/?q=Tosokchon+Samgyetang+Seoul",
+        "type": "map",
+        "label": "📍 הצג במפה"
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "start_time": "14:30",
+    "end_time": "18:00",
+    "kind": "",
+    "tags": [
+      "תרבות & בתי קפה"
+    ],
+    "title": "כפר בוקצ'ון (Bukchon Hanok) וסמטאות Ikseondong",
+    "description": "שיטוט בין בתי האנוק עתיקים, גלריות ובתי קפה טרנדיים המעוצבים לצילומים באינסטגרם.",
+    "address_label": "",
+    "address": "",
+    "address_ko": "",
+    "transit": "",
+    "links": [
+      {
+        "url": "https://maps.google.com/?q=Bukchon+Hanok+Village+Seoul",
+        "type": "map",
+        "label": "📍 הצג במפה"
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "start_time": "19:30",
+    "end_time": "21:30",
+    "kind": "night",
+    "tags": [
+      "פעילות לילה"
+    ],
+    "title": "🎤 קריוקי קוריאני מעוצב (Luxury Su Noraebang - Hongdae)",
+    "description": "חדר קריוקי פרטי עם חלונות ענקיים לרחוב, תאורת ניאון ומערכת שמע מתקדמת. חוויה קוריאנית אסלית וקורעת מצחוק!",
+    "address_label": "כתובת",
+    "address": "367-6 Seogyo-dong, Mapo-gu, Seoul",
+    "address_ko": "서울특별시 마포구 어울마당로 67",
+    "transit": "קו 2 (ירוק), תחנת Hongik Univ., יציאה 9.",
+    "links": [
+      {
+        "url": "https://maps.google.com/?q=Luxury+Su+Noraebang+Hongdae",
+        "type": "map",
+        "label": "📍 הצג במפה"
+      }
+    ]
+  },
+  {
+    "day": 3,
+    "start_time": "10:00",
+    "end_time": "12:00",
+    "kind": "",
+    "tags": [
+      "קיי-דרמה & ספרייה"
+    ],
+    "title": "ספריית Starfield Library (Coex Mall)",
+    "description": "ביקור בספריית הענק האייקונית בגנגנאם, מוקד צילום מפורסם מסדרות קיי-דרמה (*Record of Youth*).",
+    "address_label": "כתובת",
+    "address": "513 Yeongdong-daero, Gangnam-gu, Seoul",
+    "address_ko": "서울특별시 강남구 영동대로 513",
+    "transit": "קו 2, תחנת Samseong, יציאה 5 או 6.",
+    "links": [
+      {
+        "url": "https://maps.google.com/?q=Starfield+Library+COEX+Seoul",
+        "type": "map",
+        "label": "📍 הצג במפה"
+      }
+    ]
+  },
+  {
+    "day": 3,
+    "start_time": "16:00",
+    "end_time": "19:30",
+    "kind": "kpop",
+    "tags": [
+      "🎉 מופע קיי-פופ חי"
+    ],
+    "title": "🔥 מופע K-Pop חי - Mnet M COUNTDOWN",
+    "description": "צפייה חי באולם האולפנים במופע המוזיקה המוביל של קוריאה! 8–12 להקות קיי-פופ מופיעות בלייב על הבמה מול הקהל.",
+    "address_label": "מיקום",
+    "address": "CJ ENM Center, Sangam-dong",
+    "address_ko": "서울특별시 마포구 상암산로 66 CJ ENM Center",
+    "transit": "קו 6 / AREX, תחנת Digital Media City, יציאה 9.",
+    "links": [
+      {
+        "url": "https://maps.google.com/?q=CJ+ENM+Center+Sangam",
+        "type": "map",
+        "label": "📍 הצג במפה"
+      },
+      {
+        "url": "https://www.trazy.com/spot/3030/m-countdown-ticket",
+        "type": "book",
+        "label": "🎟️ הזמנת כרטיסים ב-Trazy"
+      },
+      {
+        "url": "https://www.klook.com",
+        "type": "book",
+        "label": "🎟️ בדיקת חבילות ב-Klook"
+      }
+    ]
+  },
+  {
+    "day": 3,
+    "start_time": "20:00",
+    "end_time": "21:30",
+    "kind": "food",
+    "tags": [
+      "מסעדה מומלצת"
+    ],
+    "title": "🥩 Maple Tree House - Apgujeong (ברבקיו קוריאני יוקרתי)",
+    "description": "מסעדת ברבקיו איכותית במיוחד בשרים משובחים, מעולה לארוחת ערב חגיגית לאם ובת.",
+    "address_label": "",
+    "address": "",
+    "address_ko": "",
+    "transit": "",
+    "links": [
+      {
+        "url": "https://maps.google.com/?q=Maple+Tree+House+Seoul",
+        "type": "map",
+        "label": "📍 הצג במפה"
+      }
+    ]
+  },
+  {
+    "day": 4,
+    "start_time": "10:00",
+    "end_time": "12:30",
+    "kind": "",
+    "tags": [
+      "טיפולי יופי (חובה להזמין)"
+    ],
+    "title": "💆‍♀️ טיפולי פנים ודרמטולוגיה קוריאנית",
+    "description": "טיפול זוהר לעור (Glow Skin), ניקוי עמוק ופילינג במרפאות אסתטיקה מובילות וידידותיות לתיירים (PPEUM Clinic / Lienjang / ToxnFill).",
+    "address_label": "",
+    "address": "",
+    "address_ko": "",
+    "transit": "",
+    "links": [
+      {
+        "url": "https://creatrip.com/en",
+        "type": "book",
+        "label": "🗓️ לקביעת תור ב-Creatrip"
+      }
+    ]
+  },
+  {
+    "day": 4,
+    "start_time": "14:00",
+    "end_time": "16:00",
+    "kind": "",
+    "tags": [
+      "סטיילינג אישי"
+    ],
+    "title": "🎨 אבחון צבעים אישי (Personal Color Analysis)",
+    "description": "פגישה פרטית להתאמת פלטת הצבעים המדויקת לבגדים, איפור ושיער בסטודיו מקצועי (Color Society / Dustmoth).",
+    "address_label": "",
+    "address": "",
+    "address_ko": "",
+    "transit": "",
+    "links": [
+      {
+        "url": "https://www.klook.com",
+        "type": "book",
+        "label": "🎟️ להזמנה מראש ב-Klook"
+      }
+    ]
+  },
+  {
+    "day": 4,
+    "start_time": "16:30",
+    "end_time": "19:30",
+    "kind": "",
+    "tags": [
+      "שופינג קוסמטיקה"
+    ],
+    "title": "🛍️ Olive Young Flagship Store (Myeongdong / Gangnam)",
+    "description": "חווית קניות ענקית בסניף הדגל של רשת הקוסמטיקה המובילה לקניית מסכות, סרומים ומוצרי איפור.",
+    "address_label": "",
+    "address": "",
+    "address_ko": "",
+    "transit": "",
+    "links": []
+  },
+  {
+    "day": 4,
+    "start_time": "20:30",
+    "end_time": "23:00",
+    "kind": "night",
+    "tags": [
+      "פעילות לילה"
+    ],
+    "title": "🏛️ Dongdaemun Design Plaza (DDP) ושופינג לילה",
+    "description": "שיטוט במבנה העתידני המרהיב המואר בלילה, וקניות לילה בקניוני האופנה הסמוכים (Doota, Hello APM - פתוחים עד 03:00!).",
+    "address_label": "כתובת",
+    "address": "281 Eulji-ro, Jung-gu, Seoul",
+    "address_ko": "서울특별시 중구 을지로 281",
+    "transit": "קו 2/4/5, תחנת Dongdaemun History & Culture Park, יציאה 1.",
+    "links": [
+      {
+        "url": "https://maps.google.com/?q=Dongdaemun+Design+Plaza+DDP",
+        "type": "map",
+        "label": "📍 הצג במפה"
+      },
+      {
+        "url": "https://ddp.or.kr",
+        "type": "book",
+        "label": "🌐 אתר רשמי"
+      }
+    ]
+  },
+  {
+    "day": 5,
+    "start_time": "10:00",
+    "end_time": "12:30",
+    "kind": "kpop",
+    "tags": [
+      "חווית קיי-פופ"
+    ],
+    "title": "📸 HiKR Ground (האיקר גראונד)",
+    "description": "מתחם אינטראקטיבי בחינם בן 5 קומות עם סטים מצולמים של קליפי קיי-פופ (קרון רכבת, חלל, תא תאורה) לצילום סרטונים וריקוד.",
+    "address_label": "כתובת",
+    "address": "40 Cheonggyecheon-ro, Jung-gu, Seoul",
+    "address_ko": "서울특별시 중구 청계천로 40",
+    "transit": "קו 1, תחנת Jonggak, יציאה 5.",
+    "links": [
+      {
+        "url": "https://maps.google.com/?q=HiKR+Ground+Seoul",
+        "type": "map",
+        "label": "📍 הצג במפה"
+      }
+    ]
+  },
+  {
+    "day": 5,
+    "start_time": "14:00",
+    "end_time": "18:00",
+    "kind": "",
+    "tags": [
+      "שופינג ותרבות צעירה"
+    ],
+    "title": "Hongdae Shopping Street",
+    "description": "מדרחוב הקניות המלא באופנת רחוב, אקססוריז, חנויות אלבומי קיי-פופ (Withmuu) ובתי קפה קונספטואליים.",
+    "address_label": "",
+    "address": "",
+    "address_ko": "",
+    "transit": "",
+    "links": [
+      {
+        "url": "https://maps.google.com/?q=Hongdae+Shopping+Street",
+        "type": "map",
+        "label": "📍 הצג במפה"
+      }
+    ]
+  },
+  {
+    "day": 5,
+    "start_time": "18:30",
+    "end_time": "21:00",
+    "kind": "night",
+    "tags": [
+      "פעילות לילה"
+    ],
+    "title": "🎸 הופעות רחוב (Busking) ברחובות הונגדה במוצ\"ש",
+    "description": "הונגדה במוצאי שבת היא מרכז האנרגיה של סיאול! עשרות קבוצות רקדנים וזמרים צעירים מופיעים ברחובות ברמה של כוכבי קיי-פופ מקצועיים.",
+    "address_label": "",
+    "address": "",
+    "address_ko": "",
+    "transit": "",
+    "links": [
+      {
+        "url": "https://maps.google.com/?q=Hongdae+Busking+Street",
+        "type": "map",
+        "label": "📍 הצג במפה"
+      }
+    ]
+  },
+  {
+    "day": 6,
+    "start_time": "10:00",
+    "end_time": "13:00",
+    "kind": "",
+    "tags": [
+      "שופינג מודרני"
+    ],
+    "title": "קניון The Hyundai Seoul",
+    "description": "הקניון החדיש והמדובר ביותר בסיאול! ארכיטקטורה מדהימה, פארק פנימי ענקי, חנויות פופ-אפ של קיי-פופ ומתחם אוכל מפואר.",
+    "address_label": "כתובת",
+    "address": "108 Yeoui-daero, Yeongdeungpo-gu, Seoul",
+    "address_ko": "서울특별시 영등포구 여의대로 108",
+    "transit": "קו 5/9, תחנת Yeouido, חיבור ישיר לקניון.",
+    "links": [
+      {
+        "url": "https://maps.google.com/?q=The+Hyundai+Seoul",
+        "type": "map",
+        "label": "📍 הצג במפה"
+      }
+    ]
+  },
+  {
+    "day": 6,
+    "start_time": "15:00",
+    "end_time": "17:30",
+    "kind": "",
+    "tags": [
+      "ארמונות (חובה להזמין)"
+    ],
+    "title": "ארמון צ'אנגדוקגונג וגן הסוד (Secret Garden)",
+    "description": "ארמון יפהפה הידוע בגן הנסתר שלו, מוקד צילום פופולרי לדרמות קוריאניות היסטוריות.",
+    "address_label": "",
+    "address": "",
+    "address_ko": "",
+    "transit": "",
+    "links": [
+      {
+        "url": "https://royal.khs.go.kr/ENG/main/index.do",
+        "type": "book",
+        "label": "🎟️ להזמנת כרטיסים לגן הסוד"
+      }
+    ]
+  },
+  {
+    "day": 6,
+    "start_time": "18:30",
+    "end_time": "21:00",
+    "kind": "night",
+    "tags": [
+      "פעילות לילה & תצפית"
+    ],
+    "title": "🗼 מגדל סיאול (N Seoul Tower) ושביל מנעולי האהבה",
+    "description": "עלייה ברכבל לתצפית פנורמית מרהיבה על סיאול המוארת בלילה מהר נמסאן, וביקור בקיר מנעולי האהבה מדרמות רומנטיות.",
+    "address_label": "כתובת",
+    "address": "105 Namsangongwon-gil, Yongsan-gu, Seoul",
+    "address_ko": "서울특별시 용산구 남산공원길 105",
+    "transit": "קו 4, תחנת Myeongdong, יציאה 3 -> הליכה קצרה לרכבל Namsan Cable Car.",
+    "links": [
+      {
+        "url": "https://maps.google.com/?q=N+Seoul+Tower",
+        "type": "map",
+        "label": "📍 הצג במפה"
+      },
+      {
+        "url": "https://www.klook.com/en-US/activity/506-n-seoul-tower-seoul/",
+        "type": "book",
+        "label": "🎟️ כרטיסים למצפה ב-Klook"
+      }
+    ]
+  },
+  {
+    "day": 7,
+    "start_time": "10:00",
+    "end_time": "13:00",
+    "kind": "",
+    "tags": [
+      "אופנה & טרנדים"
+    ],
+    "title": "רובע Seongsu-dong (\"ברוקלין של סיאול\")",
+    "description": "שיטוט ברובע הטרנדי ביותר בסיאול כיום – חנויות קונספט מרהיבות (Dior Seongsu), חנויות פופ-אפ ובתי קפה מעוצבים.",
+    "address_label": "",
+    "address": "",
+    "address_ko": "",
+    "transit": "",
+    "links": [
+      {
+        "url": "https://maps.google.com/?q=Seongsu-dong+Seoul",
+        "type": "map",
+        "label": "📍 הצג במפה"
+      }
+    ]
+  },
+  {
+    "day": 7,
+    "start_time": "17:00",
+    "end_time": "19:00",
+    "kind": "food",
+    "tags": [
+      "שוק אוכל מפורסם"
+    ],
+    "title": "🍱 שוק גוואנגג'אנג (Gwangjang Market)",
+    "description": "שוק האוכל המסורתי המפורסם (סדרת הנטפליקס *Street Food*). טעימות מאוכל קוריאני אותנטי (Bindeatteok, Mayak Kimbap).",
+    "address_label": "כתובת",
+    "address": "88 Changgyeonggung-ro, Jongno-gu, Seoul",
+    "address_ko": "서울특별시 종로구 창경궁로 88",
+    "transit": "קו 1, תחנת Jongno 5-ga, יציאה 8.",
+    "links": [
+      {
+        "url": "https://maps.google.com/?q=Gwangjang+Market+Seoul",
+        "type": "map",
+        "label": "📍 הצג במפה"
+      }
+    ]
+  },
+  {
+    "day": 7,
+    "start_time": "19:30",
+    "end_time": "22:00",
+    "kind": "night",
+    "tags": [
+      "פעילות לילה & ספא"
+    ],
+    "title": "♨️ ספא קוריאני מסורתי יוקרתי (Spa Lei / Aquafield)",
+    "description": "חוויית הירגעות מוחלטת ב-Jjimjilbang קוריאני יוקרתי – בריכות חמות, סאונות מלח ואבן, וטיפולי פינוק לסיום הטיול!",
+    "address_label": "",
+    "address": "",
+    "address_ko": "",
+    "transit": "",
+    "links": [
+      {
+        "url": "https://maps.google.com/?q=Spa+Lei+Seoul",
+        "type": "map",
+        "label": "📍 הצג במפה"
+      }
+    ]
+  },
+  {
+    "day": 8,
+    "start_time": "09:30",
+    "end_time": "12:00",
+    "kind": "",
+    "tags": [
+      "מזכרות"
+    ],
+    "title": "🛍️ השלמות קניות אחרונות באזור המלון",
+    "description": "קניית חטיפים קוריאניים, מזכרות מתוקות ומסכות פנים אחרונות, צ'ק-אאוט מהמלון ואחסון מזוודות.",
+    "address_label": "",
+    "address": "",
+    "address_ko": "",
+    "transit": "",
+    "links": []
+  },
+  {
+    "day": 8,
+    "start_time": "13:30",
+    "end_time": "",
+    "kind": "",
+    "tags": [
+      "טיסה"
+    ],
+    "title": "✈️ יציאה לשדה התעופה אינצ'ון",
+    "description": "נסיעה ברכבת AREX Express או במונית/אוטובוס לימוזינה לשדה התעופה לקראת טיסת אחה\"צ חזרה לישראל.",
+    "address_label": "",
+    "address": "",
+    "address_ko": "",
+    "transit": "",
+    "links": []
+  }
+]
