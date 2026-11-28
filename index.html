@@ -114,8 +114,10 @@
             transition: transform 0.2s ease;
         }
 
-        .event-card:hover {
-            transform: translateY(-2px);
+        @media (hover: hover) {
+            .event-card:hover {
+                transform: translateY(-2px);
+            }
         }
 
         .event-card.night-act {
@@ -325,6 +327,7 @@
             padding: 0;
             width: min(560px, calc(100vw - 32px));
             max-height: calc(100vh - 32px);
+            max-height: calc(100dvh - 32px);
             box-shadow: 0 20px 40px rgba(0,0,0,0.25);
             margin: auto;
         }
@@ -426,6 +429,8 @@
         }
 
         .tag-suggestions {
+            max-height: 116px;
+            overflow-y: auto;
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
@@ -483,9 +488,38 @@
         .btn-primary:disabled { opacity: 0.6; cursor: default; }
 
         @media (max-width: 520px) {
+            header { padding: 24px 15px 20px; }
+            header h1 { font-size: 1.5rem; margin-top: 22px; }
+            header p { font-size: 0.95rem; }
+            .day-header { padding: 12px 15px; }
+            .day-header h2 { font-size: 1.1rem; line-height: 1.4; }
+            .event-card { padding: 15px; }
+            .event-title { font-size: 1.1rem; }
+            .action-btn { padding: 8px 12px; }
+            .small-btn { padding: 7px 14px; }
+
             .row { flex-direction: column; gap: 0; }
-            .link-row { grid-template-columns: 1fr 1fr; }
-            header h1 { font-size: 1.6rem; margin-top: 18px; }
+            .row.keep { flex-direction: row; gap: 8px; }
+            .row.keep > .field:first-child { flex: 1.6; }
+            .row.keep select { padding: 8px 6px; }
+            .row.keep input[type="time"] { padding: 8px 4px; }
+
+            /* 16px stops iPhones from zooming in when a field is tapped */
+            .field input, .field select, .field textarea, .link-row input, .link-row select { font-size: 16px; }
+
+            .link-row {
+                grid-template-columns: 1fr auto auto;
+                grid-template-areas: "label type del" "url url url";
+                padding: 8px;
+                background: var(--bg-gray);
+                border: 1px solid var(--border-color);
+                border-radius: 10px;
+                margin-bottom: 8px;
+            }
+            .link-row .l-label { grid-area: label; }
+            .link-row .l-type { grid-area: type; }
+            .link-row .l-url { grid-area: url; }
+            .link-row button { grid-area: del; }
         }
     </style>
 </head>
@@ -514,7 +548,7 @@
             <div class="dlg-body">
                 <div class="form-error" id="formError" hidden></div>
 
-                <div class="row">
+                <div class="row keep">
                     <div class="field">
                         <label for="f-day">יום</label>
                         <select id="f-day" name="day"></select>
@@ -703,6 +737,7 @@
             currentDay = day;
             document.querySelectorAll('.day-section').forEach((s) => s.classList.toggle('active', s.id === 'day' + day));
             document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.day) === day));
+            document.querySelector('.tab-btn.active')?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: scroll ? 'smooth' : 'auto' });
             if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
