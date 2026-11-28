@@ -615,7 +615,7 @@
                     <label>קישורים</label>
                     <div id="linkRows"></div>
                     <button type="button" class="small-btn" id="addLink">➕ קישור</button>
-                    <button type="button" class="small-btn" id="addMapLink">📍 קישור למפה לפי הכותרת</button>
+                    <button type="button" class="small-btn" id="addMapLink">📍 קישור ל-Naver Map</button>
                 </div>
             </div>
             <div class="dlg-foot">
@@ -885,9 +885,10 @@
 
         $('addLink').addEventListener('click', () => addLinkRow());
         $('addMapLink').addEventListener('click', () => {
-            const q = ($('f-addr').value || $('f-title').value).replace(/[^\p{L}\p{N}\s,.-]/gu, '').trim();
-            if (!q) return showFormError('כתבו כותרת או כתובת כדי ליצור קישור למפה');
-            addLinkRow({ label: '📍 הצג במפה', url: 'https://maps.google.com/?q=' + encodeURIComponent(q), type: 'map' });
+            // Naver Map finds Korean addresses best, then English ones, then the title.
+            const q = ($('f-addr-ko').value || $('f-addr').value || $('f-title').value).replace(/[^\p{L}\p{N}\s,.-]/gu, '').trim();
+            if (!q) return showFormError('כתבו כתובת (עדיף בקוריאנית) או כותרת כדי ליצור קישור למפה');
+            addLinkRow({ label: '📍 הצג ב-Naver Map', url: 'https://map.naver.com/p/search/' + encodeURIComponent(q), type: 'map' });
         });
 
         // ---------- add / edit form ----------

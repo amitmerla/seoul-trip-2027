@@ -31,9 +31,9 @@
     "transit": "",
     "links": [
       {
-        "url": "https://maps.google.com/?q=Myeongdong+Shopping+Street+Seoul",
+        "url": "https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%EA%B1%B0%EB%A6%AC",
         "type": "map",
-        "label": "📍 הצג במפה"
+        "label": "📍 הצג ב-Naver Map"
       }
     ]
   },
@@ -53,9 +53,9 @@
     "transit": "רכבת תחתית: קו 5 (רוד), תחנת Yeouinaru, יציאה 3 (כ-10 דק' הליכה).",
     "links": [
       {
-        "url": "https://maps.google.com/?q=E-Land+Cruise+Yeouido+Seoul",
+        "url": "https://map.naver.com/p/search/%EC%9D%B4%EB%9E%9C%EB%93%9C%ED%81%AC%EB%A3%A8%EC%A6%88",
         "type": "map",
-        "label": "📍 הצג במפה"
+        "label": "📍 הצג ב-Naver Map"
       },
       {
         "url": "https://www.klook.com/en-US/activity/2320-e-land-hangang-river-cruise-seoul/",
@@ -80,9 +80,9 @@
     "transit": "קו 3 (כתום), תחנת Gyeongbokgung, יציאה 5.",
     "links": [
       {
-        "url": "https://maps.google.com/?q=Gyeongbokgung+Palace+Seoul",
+        "url": "https://map.naver.com/p/search/%EA%B2%BD%EB%B3%B5%EA%B6%81",
         "type": "map",
-        "label": "📍 הצג במפה"
+        "label": "📍 הצג ב-Naver Map"
       },
       {
         "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=87740",
@@ -107,9 +107,9 @@
     "transit": "",
     "links": [
       {
-        "url": "https://maps.google.com/?q=Tosokchon+Samgyetang+Seoul",
+        "url": "https://map.naver.com/p/search/%ED%86%A0%EC%86%8D%EC%B4%8C%EC%82%BC%EA%B3%84%ED%83%95",
         "type": "map",
-        "label": "📍 הצג במפה"
+        "label": "📍 הצג ב-Naver Map"
       }
     ]
   },
@@ -129,9 +129,9 @@
     "transit": "",
     "links": [
       {
-        "url": "https://maps.google.com/?q=Bukchon+Hanok+Village+Seoul",
+        "url": "https://map.naver.com/p/search/%EB%B6%81%EC%B4%8C%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84",
         "type": "map",
-        "label": "📍 הצג במפה"
+        "label": "📍 הצג ב-Naver Map"
       }
     ]
   },
@@ -151,9 +151,9 @@
     "transit": "קו 2 (ירוק), תחנת Hongik Univ., יציאה 9.",
     "links": [
       {
-        "url": "https://maps.google.com/?q=Luxury+Su+Noraebang+Hongdae",
+        "url": "https://map.naver.com/p/search/%EB%9F%AD%EC%85%94%EB%A6%AC%EC%88%98%EB%85%B8%EB%9E%98%EB%B0%A9%20%ED%99%8D%EB%8C%80",
         "type": "map",
-        "label": "📍 הצג במפה"
+        "label": "📍 הצג ב-Naver Map"
       }
     ]
   },
@@ -173,9 +173,9 @@
     "transit": "קו 2, תחנת Samseong, יציאה 5 או 6.",
     "links": [
       {
-        "url": "https://maps.google.com/?q=Starfield+Library+COEX+Seoul",
+        "url": "https://map.naver.com/p/search/%EB%B3%84%EB%A7%88%EB%8B%B9%EB%8F%84%EC%84%9C%EA%B4%80",
         "type": "map",
-        "label": "📍 הצג במפה"
+        "label": "📍 הצג ב-Naver Map"
       }
     ]
   },
@@ -195,9 +195,9 @@
     "transit": "קו 6 / AREX, תחנת Digital Media City, יציאה 9.",
     "links": [
       {
-        "url": "https://maps.google.com/?q=CJ+ENM+Center+Sangam",
+        "url": "https://map.naver.com/p/search/CJ%20ENM%20%EC%84%BC%ED%84%B0",
         "type": "map",
-        "label": "📍 הצג במפה"
+        "label": "📍 הצג ב-Naver Map"
       },
       {
         "url": "https://www.trazy.com/spot/3030/m-countdown-ticket",
@@ -227,9 +227,9 @@
     "transit": "",
     "links": [
       {
-        "url": "https://maps.google.com/?q=Maple+Tree+House+Seoul",
+        "url": "https://map.naver.com/p/search/%EB%8B%A8%ED%92%8D%EB%82%98%EB%AC%B4%EC%A7%91%20%EC%95%95%EA%B5%AC%EC%A0%95",
         "type": "map",
-        "label": "📍 הצג במפה"
+        "label": "📍 הצג ב-Naver Map"
       }
     ]
   },
@@ -309,9 +309,9 @@
     "transit": "קו 2/4/5, תחנת Dongdaemun History & Culture Park, יציאה 1.",
     "links": [
       {
-        "url": "https://maps.google.com/?q=Dongdaemun+Design+Plaza+DDP",
+        "url": "https://map.naver.com/p/search/%EB%8F%99%EB%8C%80%EB%AC%B8%EB%94%94%EC%9E%90%EC%9D%B8%ED%94%8C%EB%9D%BC%EC%9E%90",
         "type": "map",
-        "label": "📍 הצג במפה"
+        "label": "📍 הצג ב-Naver Map"
       },
       {
         "url": "https://ddp.or.kr",
@@ -336,9 +336,9 @@
     "transit": "קו 1, תחנת Jonggak, יציאה 5.",
     "links": [
       {
-        "url": "https://maps.google.com/?q=HiKR+Ground+Seoul",
+        "url": "https://map.naver.com/p/search/%ED%95%98%EC%9D%B4%EC%BB%A4%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C",
         "type": "map",
-        "label": "📍 הצג במפה"
+        "label": "📍 הצג ב-Naver Map"
       }
     ]
   },
@@ -358,9 +358,9 @@
     "transit": "",
     "links": [
       {
-        "url": "https://maps.google.com/?q=Hongdae+Shopping+Street",
+        "url": "https://map.naver.com/p/search/%ED%99%8D%EB%8C%80%EA%B1%B0%EB%A6%AC",
         "type": "map",
-        "label": "📍 הצג במפה"
+        "label": "📍 הצג ב-Naver Map"
       }
     ]
   },
@@ -380,9 +380,9 @@
     "transit": "",
     "links": [
       {
-        "url": "https://maps.google.com/?q=Hongdae+Busking+Street",
+        "url": "https://map.naver.com/p/search/%ED%99%8D%EB%8C%80%20%EA%B1%B7%EA%B3%A0%EC%8B%B6%EC%9D%80%EA%B1%B0%EB%A6%AC",
         "type": "map",
-        "label": "📍 הצג במפה"
+        "label": "📍 הצג ב-Naver Map"
       }
     ]
   },
@@ -402,9 +402,9 @@
     "transit": "קו 5/9, תחנת Yeouido, חיבור ישיר לקניון.",
     "links": [
       {
-        "url": "https://maps.google.com/?q=The+Hyundai+Seoul",
+        "url": "https://map.naver.com/p/search/%EB%8D%94%ED%98%84%EB%8C%80%EC%84%9C%EC%9A%B8",
         "type": "map",
-        "label": "📍 הצג במפה"
+        "label": "📍 הצג ב-Naver Map"
       }
     ]
   },
@@ -446,9 +446,9 @@
     "transit": "קו 4, תחנת Myeongdong, יציאה 3 -> הליכה קצרה לרכבל Namsan Cable Car.",
     "links": [
       {
-        "url": "https://maps.google.com/?q=N+Seoul+Tower",
+        "url": "https://map.naver.com/p/search/N%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C",
         "type": "map",
-        "label": "📍 הצג במפה"
+        "label": "📍 הצג ב-Naver Map"
       },
       {
         "url": "https://www.klook.com/en-US/activity/506-n-seoul-tower-seoul/",
@@ -473,9 +473,9 @@
     "transit": "",
     "links": [
       {
-        "url": "https://maps.google.com/?q=Seongsu-dong+Seoul",
+        "url": "https://map.naver.com/p/search/%EC%84%B1%EC%88%98%EB%8F%99",
         "type": "map",
-        "label": "📍 הצג במפה"
+        "label": "📍 הצג ב-Naver Map"
       }
     ]
   },
@@ -495,9 +495,9 @@
     "transit": "קו 1, תחנת Jongno 5-ga, יציאה 8.",
     "links": [
       {
-        "url": "https://maps.google.com/?q=Gwangjang+Market+Seoul",
+        "url": "https://map.naver.com/p/search/%EA%B4%91%EC%9E%A5%EC%8B%9C%EC%9E%A5",
         "type": "map",
-        "label": "📍 הצג במפה"
+        "label": "📍 הצג ב-Naver Map"
       }
     ]
   },
@@ -517,9 +517,9 @@
     "transit": "",
     "links": [
       {
-        "url": "https://maps.google.com/?q=Spa+Lei+Seoul",
+        "url": "https://map.naver.com/p/search/%EC%8A%A4%ED%8C%8C%EB%A0%88%EC%9D%B4",
         "type": "map",
-        "label": "📍 הצג במפה"
+        "label": "📍 הצג ב-Naver Map"
       }
     ]
   },
